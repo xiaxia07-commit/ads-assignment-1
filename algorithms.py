@@ -56,4 +56,12 @@ def has_schedule_conflict(slots: list[tuple[int, int]]) -> bool:
     Target Time Complexity: O(n log n)
     """
     # TODO (Commit 5): Implement in O(n log n) time without checking all pairs
-    pass
+    if len(slots) <= 1:
+        return False
+    sorted_slots = sorted(slots)
+    prev_end = sorted_slots[0][1]
+    for start, end in sorted_slots[1:]:
+        if start < prev_end:
+            return True
+        prev_end = end
+    return False
